@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="./LOGO.svg" />
+    <title>HELLBOY X GOLISIMO | Bonus Powitalny</title>
+    <style>
+        /* RESET & GLOBAL - MIODOWA ELEGANCJA (odcienie bursztynu, złota, miodu) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            /* TŁO Z PLIKU mobile_bg.png - skaluje się responsywnie */
+            background: url('./mobile_bg.png') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Dodatkowa warstwa dla lepszej czytelności - złocisto-miodowy gradient nałożony na tło */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(80, 50, 20, 0.45) 0%, rgba(40, 25, 5, 0.65) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* subtelna miodowa faktura / poświata */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(255, 180, 40, 0.06) 0px, rgba(255, 180, 40, 0.06) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Nawigacja - miodowo-złota, szklista, z akcentami bursztynu */
+        .premium-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1400px;
+            background: rgba(45, 30, 15, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 180, 60, 0.65);
+            border-radius: 100px;
+            padding: 8px 25px;
+            z-index: 1000;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 170, 50, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .premium-nav.scrolled {
+            background: rgba(35, 22, 10, 0.92);
+            border-color: rgba(255, 190, 70, 0.9);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 170, 60, 0.7);
+            top: 15px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav-logo-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hellboy-logo {
+            height: 52px;
+            width: auto;
+            filter: drop-shadow(0 0 12px rgba(255, 160, 40, 0.8)) brightness(1.05);
+            transition: all 0.3s ease;
+        }
+
+        .hellboy-logo:hover {
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 22px rgba(255, 180, 60, 1)) brightness(1.1);
+        }
+
+        .nav-left {
+            width: 100px;
+            visibility: hidden;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-item {
+            position: relative;
+            list-style: none;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 24px;
+            color: #fff0cf;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(210, 120, 30, 0.3), rgba(255, 180, 70, 0.5));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            text-shadow: 0 0 4px #ffcc88;
+        }
+
+        .nav-link:hover::before {
+            opacity: 1;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #b85c1a, #e09d32);
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(200, 110, 20, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        .hamburger-premium {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: rgba(200, 120, 30, 0.4);
+            border: 1px solid rgba(255, 180, 70, 0.7);
+            border-radius: 50px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-premium span {
+            width: 22px;
+            height: 2px;
+            background: linear-gradient(90deg, #ffcc88, #ffaa55);
+            border-radius: 2px;
+            transition: all 0.4s ease;
+        }
+
+        .hamburger-premium:hover {
+            background: rgba(220, 140, 40, 0.6);
+            border-color: #ffbb55;
+        }
+
+        /* MAIN */
+        .main {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 130px;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        /* Hero section */
+        .hero-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        /* KARTA BONUSU - MIODOWO-ZŁOCISTA Z BURSZTYNOWYM POŁYSKIEM */
+        .premium-card {
+            width: 100%;
+            max-width: 580px;
+            position: relative;
+            border-radius: 48px;
+            overflow: hidden;
+            background: rgba(45, 30, 18, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 180, 70, 0.7);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 170, 50, 0.5), inset 0 1px 2px rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .premium-card:hover {
+            border-color: rgba(255, 200, 85, 0.95);
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 190, 70, 0.7);
+        }
+
+        /* TŁO Z RULETKĄ - miodowa warstwa */
+        .premium-card .card-bg-roulette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./ruletka.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        .premium-card:hover .card-bg-roulette {
+            opacity: 0.15;
+        }
+
+        /* Efekt shimmer - złocisto-miodowy */
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 180, 60, 0.35), rgba(255, 200, 70, 0.25), transparent);
+            animation: shimmerGold 5s infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes shimmerGold {
+            100% { left: 200%; }
+        }
+
+        .card-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(200, 110, 20, 0.45), transparent 75%);
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .premium-card-content {
+            position: relative;
+            z-index: 10;
+            padding: 45px 35px;
+            text-align: center;
+        }
+
+        .casino-logo {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 12;
+        }
+
+        .casino-logo img {
+            max-width: 260px;
+            height: auto;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)) brightness(1.05);
+        }
+
+        .bonus-tag {
+            display: inline-block;
+            font-weight: 900;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffdfaa, #ffbc6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 160, 40, 0.5);
+            position: relative;
+            z-index: 12;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 35px 0;
+            padding: 0 15px;
+            position: relative;
+            z-index: 12;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            color: #fff0cf;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 18px;
+            background: rgba(60, 40, 20, 0.55);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 180, 70, 0.6);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 0 2px rgba(255,255,255,0.1), 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .feature-item:hover {
+            background: rgba(100, 70, 30, 0.75);
+            border-color: rgba(255, 200, 85, 0.95);
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            min-width: 45px;
+            text-align: center;
+            filter: drop-shadow(0 0 3px #ffbc6e);
+        }
+
+        .feature-text strong {
+            color: #ffce8e;
+            font-weight: 800;
+        }
+
+        .code-box {
+            background: rgba(35, 25, 12, 0.85);
+            border: 2px solid rgba(255, 180, 70, 0.8);
+            border-radius: 28px;
+            padding: 15px 20px;
+            margin: 30px 0 20px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            position: relative;
+            z-index: 12;
+        }
+
+        .code-label {
+            color: #ffd494;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .code-value {
+            color: #ffebc2;
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-shadow: 0 0 12px #ffaa33;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #b85c1a, #e09d32);
+            padding: 18px 45px;
+            border-radius: 60px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 100%;
+            max-width: 380px;
+            margin: 15px auto 0;
+            position: relative;
+            z-index: 12;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5), inset 0 1px 2px #ffeecc;
+            background: linear-gradient(135deg, #d47028, #f0b045);
+            color: #ffffff;
+        }
+
+        /* STOPKA - MIODOWO-ZŁOCISTA Z AKCENTEM */
+        .premium-footer-dark {
+            background: linear-gradient(180deg, rgba(50, 35, 18, 0.98) 0%, #2a1c0c 100%);
+            border-top: 1px solid rgba(255, 180, 70, 0.6);
+            padding: 50px 20px 35px;
+            width: 100%;
+            margin-top: 60px;
+            position: relative;
+            backdrop-filter: blur(6px);
+            z-index: 20;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.4);
+        }
+
+        .premium-footer-dark::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ffbc6e, #ffaa44, #ffbc6e, transparent);
+        }
+
+        .footer-content-dark {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-links-dark {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-link-dark {
+            color: #ffdfb3;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .footer-link-dark::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ffaa44, #ffcc88);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link-dark:hover {
+            color: #ffffff;
+        }
+
+        .footer-link-dark:hover::after {
+            width: 100%;
+        }
+
+        .footer-info-dark {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 180, 70, 0.4);
+            width: 100%;
+        }
+
+        .copyright-dark {
+            color: #ffddb5;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .age-badge-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(180, 100, 30, 0.35), rgba(220, 140, 40, 0.6));
+            border: 1px solid rgba(255, 180, 70, 0.7);
+            color: #ffefcf;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* Modal wieku - miodowa elegancja */
+        .age-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 20, 10, 0.96);
+            backdrop-filter: blur(24px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 20px;
+        }
+
+        .age-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .age-modal-content {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(45, 30, 18, 0.95);
+            backdrop-filter: blur(24px);
+            border: 2px solid rgba(255, 180, 70, 0.9);
+            border-radius: 48px;
+            padding: 45px 35px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255,255,255,0.1);
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+            position: relative;
+        }
+
+        .age-modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ffaa44, #ffcc88);
+            border-radius: 48px 48px 0 0;
+        }
+
+        .age-modal.active .age-modal-content {
+            transform: scale(1);
+        }
+
+        .age-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px #ffaa44);
+        }
+
+        .age-title {
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffdfaa, #ffbc6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .age-message {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            color: #ffefcf;
+            font-weight: 500;
+        }
+
+        .age-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-age {
+            padding: 16px 42px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, #b85c1a, #e09d32);
+            color: #ffffff;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 white;
+        }
+
+        .btn-accept:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 28px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #d47028, #f0b045);
+        }
+
+        .btn-decline {
+            background: rgba(100, 70, 30, 0.7);
+            color: #ffefcf;
+            border: 1px solid rgba(255, 180, 70, 0.7);
+        }
+
+        .btn-decline:hover {
+            background: rgba(140, 90, 35, 0.8);
+            border-color: #ffcc88;
+        }
+
+        /* Responsywność */
+        @media (max-width: 992px) {
+            .premium-nav {
+                border-radius: 30px;
+                padding: 8px 20px;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%) translateY(-120%);
+                width: 90%;
+                max-width: 380px;
+                flex-direction: column;
+                background: rgba(45, 30, 18, 0.98);
+                backdrop-filter: blur(28px);
+                border: 1px solid rgba(255, 180, 70, 0.8);
+                border-radius: 28px;
+                padding: 20px;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+                gap: 8px;
+            }
+            .nav-menu.active {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .nav-link {
+                padding: 14px 20px;
+                text-align: center;
+                width: 100%;
+                color: #ffefcf;
+            }
+            .hamburger-premium {
+                display: flex;
+            }
+            .hamburger-premium.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            .hamburger-premium.active span:nth-child(2) {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            .hamburger-premium.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+            .nav-left {
+                width: 40px;
+            }
+            .hellboy-logo {
+                height: 44px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                padding-top: 110px;
+            }
+            .premium-card-content {
+                padding: 30px 20px;
+            }
+            .bonus-tag {
+                font-size: 20px;
+            }
+            .code-value {
+                font-size: 26px;
+                letter-spacing: 3px;
+            }
+            .feature-item {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .premium-nav {
+                width: 96%;
+                padding: 6px 15px;
+            }
+            .hellboy-logo {
+                height: 36px;
+            }
+            .cta-button {
+                padding: 14px 25px;
+                font-size: 15px;
+            }
+            .code-value {
+                font-size: 22px;
+            }
+            .feature-icon {
+                font-size: 22px;
+                min-width: 35px;
+            }
+            .premium-card .card-bg-roulette {
+                opacity: 0.06;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MODAL WIEKU 18+ MIODOWY -->
+    <div class="age-modal" id="ageModal">
+        <div class="age-modal-content">
+            <div class="age-icon">🔞</div>
+            <div class="age-title">Potwierdź wiek</div>
+            <div class="age-message">
+                <strong>Ta strona przeznaczona wyłącznie dla osób pełnoletnich.</strong><br>
+                Hazard online dozwolony tylko tam, gdzie regulują to przepisy. Graj odpowiedzialnie.
+            </div>
+            <div class="age-buttons">
+                <button class="btn-age btn-accept" id="acceptAge">Mam 18+</button>
+                <button class="btn-age btn-decline" id="declineAge">Nie mam 18</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nawigacja -->
+    <nav class="premium-nav" id="premiumNav">
+        <div class="nav-container">
+            <div class="nav-left"></div>
+            <div class="nav-logo-center">
+                <img src="./HELLBOY.png" alt="Hellboy Logo" class="hellboy-logo" id="hellboyLogo">
+            </div>
+            <div class="nav-right">
+                <div class="hamburger-premium" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="./index.html" class="nav-link active">STRONA GŁÓWNA</a></li>
+                <li class="nav-item"><a href="./wplacanie.html" class="nav-link">WPŁATY/WYPŁATY</a></li>
+                <li class="nav-item"><a href="./blokady.html" class="nav-link">BLOKADY</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Główna zawartość z kartą bonusu - miodowa neonowa -->
+    <div class="main">
+        <div class="content-wrapper">
+            <div class="hero-section">
+                <div class="premium-card">
+                    <div class="card-bg-roulette"></div>
+                    <div class="card-glow"></div>
+                    <div class="premium-card-content">
+                        <div class="casino-logo">
+                            <img src="./GOLISIMO.png" alt="SpinBara Casino Logo">
+                        </div>
+                        
+                        <div class="bonus-tag">
+                             BONUS POWITALNY 
+                        </div>
+                        
+                        <div class="features-list">
+                            <div class="feature-item">
+                                <span class="feature-icon">🎰</span>
+                                <span class="feature-text"><strong>300 FS</strong> + 300%</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">⚡</span>
+                                <span class="feature-text"><strong>NATYCHMIASTOWE WYPŁATY</strong> 24/7</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">💎</span>
+                                <span class="feature-text"><strong>SZYBKI SUPPORT</strong> 24h</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🔒</span>
+                                <span class="feature-text"><strong>BEZPIECZNE</strong> transakcje</span>
+                            </div>
+                        </div>
+                        
+                        <div class="code-box">
+                            <div class="code-label">KOD PROMOCYJNY</div>
+                            <div class="code-value">HELLBOY</div>
+                        </div>
+                        
+                        <a href="https://gls.lynnar.com/?mid=365386_2108016" target="_blank" rel="noopener noreferrer" class="cta-button">
+                            ODBIERZ BONUS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STOPKA MIODOWA Z AKCENTEM -->
+    <footer class="premium-footer-dark">
+        <div class="footer-content-dark">
+            <div class="footer-links-dark">
+                <a href="./index.html" class="footer-link-dark">Strona główna</a>
+                <a href="./wplacanie.html" class="footer-link-dark">Wpłaty/Wypłaty</a>
+                <a href="./blokady.html" class="footer-link-dark">Blokady</a>
+            </div>
+            <div class="footer-info-dark">
+                <span class="copyright-dark">© 2026 HELLBOY X GOLISIMO</span>
+                <span class="age-badge-dark">🔞 18+ Tylko dla pełnoletnich</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const premiumNav = document.getElementById('premiumNav');
+        window.addEventListener('scroll', () => {
+            premiumNav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target) && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Age modal
+        const ageModal = document.getElementById('ageModal');
+        window.addEventListener('load', () => {
+            ageModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('acceptAge').addEventListener('click', () => {
+            ageModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        document.getElementById('declineAge').addEventListener('click', () => {
+            window.location.href = 'https://www.google.com';
+        });
+
+        // Active link highlight
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.nav-link').forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === currentPath) {
+                a.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
